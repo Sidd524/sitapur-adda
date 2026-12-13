@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#941b27">
+<title>सीतापुर ADDA | खबर से आगे खबरदार</title>
+<style>
+:root{--red:#941b27;--red2:#b82734;--ink:#202124;--muted:#667085;--paper:#fff;--bg:#f3f4f6;--line:#e5e7eb;--gold:#f4c542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Mangal,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.topline{background:#202124;color:#fff;font-size:13px;padding:7px 16px}.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{background:var(--paper);border-bottom:4px solid var(--red)}.head{display:flex;align-items:center;gap:14px;padding:18px 0}.logo{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,#ffdf55,#e8a900);border:3px solid var(--red);display:grid;place-items:center;color:#8b1721;font-weight:900;font-size:14px;text-align:center;line-height:1.1;flex:none}.brand h1{margin:0;color:var(--red);font-size:clamp(25px,5vw,38px);line-height:1.2}.brand p{margin:3px 0 0;font-weight:700;letter-spacing:.3px}.headright{margin-left:auto;text-align:right;color:var(--muted);font-size:13px}
+nav{background:var(--red);color:white}.navrow{display:flex;align-items:center;gap:4px;overflow:auto;white-space:nowrap}.navrow a{padding:12px 14px;font-size:14px;font-weight:700}.navrow a:hover,.navrow a.active{background:#71121b}.breaking{background:#fff4d5;border-bottom:1px solid #f0d98c}.breaking .wrap{display:flex;gap:12px;align-items:center;padding-top:9px;padding-bottom:9px;font-size:14px}.breaking b{background:var(--red);color:#fff;padding:3px 8px;border-radius:4px;white-space:nowrap}
+main{padding:22px 0 42px}.section-title{display:flex;align-items:center;justify-content:space-between;border-left:5px solid var(--red);padding-left:10px;margin:0 0 14px;font-size:21px}.section-title small{font-size:12px;color:var(--muted);font-weight:500}
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.hero{position:relative;min-height:300px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#5b1018,#c43a45);color:white;display:flex;align-items:end;padding:24px}.hero:before{content:"सीतापुर ADDA";position:absolute;right:20px;top:22px;font-size:clamp(28px,6vw,58px);font-weight:900;opacity:.12}.hero .tag{display:inline-block;background:var(--gold);color:#3d2c00;padding:4px 9px;border-radius:4px;font-size:12px;font-weight:800}.hero h2{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:12px 0 8px;max-width:650px}.hero p{margin:0;color:#ffe8e8}.sidecards{display:grid;gap:12px}.mini{background:#fff;border-radius:10px;padding:16px;border:1px solid var(--line)}.mini .kicker,.kicker{font-size:12px;color:var(--red);font-weight:800}.mini h3{margin:5px 0;font-size:17px;line-height:1.35}.meta{font-size:12px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:28px}.newslist{display:grid;gap:12px}.story{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;display:grid;grid-template-columns:110px 1fr;gap:14px}.thumb{border-radius:8px;background:linear-gradient(135deg,#e9d4d4,#f7e9d1);min-height:88px;display:grid;place-items:center;color:#8c333a;font-size:28px}.story h3{margin:3px 0 6px;font-size:17px;line-height:1.4}.story p{margin:0 0 5px;color:var(--muted);font-size:13px}.sidebox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}.sidebox h3{margin:0 0 10px;font-size:18px}.quicklinks{display:grid;gap:8px}.quicklinks a{padding:9px 10px;background:#f8f8f8;border-radius:7px;font-size:14px}
+.epaper{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.epaper-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.epaper h2{margin:0;color:var(--red)}.epaper p{margin:4px 0;color:var(--muted);font-size:13px}.paper-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:7px;padding:10px 14px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.btn.secondary{background:#f1f2f4;color:#333;border:1px solid var(--line)}.paperbox{margin-top:16px;border:2px dashed #d5a3a7;border-radius:10px;padding:22px;text-align:center;background:#fffafa}.paperbox input{max-width:100%;margin:12px auto}.paperpreview{display:none;margin-top:14px;padding:12px;background:#f5f5f5;border-radius:8px}.paperpreview iframe{width:100%;height:520px;border:0;background:#fff}
+footer{background:#202124;color:#eee;padding:28px 0}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}.footgrid h3{margin:0 0 8px}.footgrid p,.footgrid a{font-size:13px;color:#c8c8c8}.copyright{border-top:1px solid #444;margin-top:20px;padding-top:14px;font-size:12px;color:#aaa}
+.search{display:flex;gap:6px}.search input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:9px}.hidden{display:none!important}
+@media(max-width:760px){.head{padding:13px 0}.headright{display:none}.hero-grid,.content-grid{grid-template-columns:1fr}.hero{min-height:260px}.sidecards{grid-template-columns:1fr 1fr}.content-grid{gap:14px}.footgrid{grid-template-columns:1fr}.navrow a{padding:11px 12px}.epaper-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.logo{width:54px;height:54px;font-size:12px}.brand h1{font-size:25px}.brand p{font-size:12px}.sidecards{grid-template-columns:1fr}.story{grid-template-columns:82px 1fr;padding:11px;gap:10px}.thumb{min-height:78px}.story h3{font-size:15px}.hero{padding:18px}.breaking .wrap{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap" style="display:flex;justify-content:space-between;gap:8px"><span>सीतापुर, उत्तर प्रदेश</span><span id="today"></span></div></div>
+<header><div class="wrap head">
+  <div class="logo" aria-label="सीतापुर ADDA लोगो">सीतापुर<br>ADDA</div>
+  <div class="brand"><h1>सीतापुर ADDA</h1><p>खबर से आगे खबरदार</p></div>
+  <div class="headright">आपकी अपनी डिजिटल न्यूज़ वेबसाइट<br><b>स्थानीय खबर • जनहित • रोजगार</b></div>
+</div></header>
+<nav><div class="wrap navrow">
+  <a class="active" href="#home">होम</a><a href="#sitapur">सीतापुर</a><a href="#up">उत्तर प्रदेश</a><a href="#jobs">रोजगार</a><a href="#schemes">सरकारी योजनाएँ</a><a href="#epaper">ई-पेपर</a><a href="#contact">संपर्क</a>
+</div></nav>
+<div class="breaking"><div class="wrap"><b>खबरदार</b><span>यह वेबसाइट का डेमो है। प्रकाशित करने से पहले सभी खबरों की पुष्टि करके वास्तविक सामग्री डालें।</span></div></div>
+<main class="wrap" id="home">
+  <div class="hero-grid">
+    <article class="hero"><div><span class="tag">डेमो प्रमुख खबर</span><h2>सीतापुर की खबरें अब एक ही जगह — सीतापुर ADDA पर</h2><p>स्थानीय मुद्दे, जनहित की जानकारी और उत्तर प्रदेश की प्रमुख खबरें।</p></div></article>
+    <div class="sidecards">
+      <article class="mini"><span class="kicker">सीतापुर न्यूज़</span><h3>अपने क्षेत्र की खबर, जिम्मेदारी के साथ</h3><div class="meta">डेमो सामग्री • वास्तविक खबर जोड़ें</div></article>
+      <article class="mini"><span class="kicker">रोजगार अपडेट</span><h3>भर्ती, परीक्षा और परिणाम की जानकारी</h3><div class="meta">केवल आधिकारिक सूचना की पुष्टि के बाद प्रकाशित करें</div></article>
+    </div>
+  </div>
+  <div class="content-grid">
+    <section id="sitapur">
+      <h2 class="section-title">ताजा खबरें <small>डेमो पोस्ट</small></h2>
+      <div class="search" style="margin-bottom:12px"><input id="searchInput" placeholder="खबर खोजें..." aria-label="खबर खोजें"><button class="btn" onclick="filterStories()">खोजें</button></div>
+      <div class="newslist" id="newsList">
+        <article class="story" data-search="सीतापुर स्थानीय खबर जनहित"><div class="thumb">📰</div><div><span class="kicker">सीतापुर</span><h3>स्थानीय खबरों के लिए सीतापुर ADDA का नया डिजिटल मंच</h3><p>यह नमूना खबर है। यहाँ अपनी सत्यापित खबर का संक्षिप्त विवरण लिखें।</p><div class="meta">डेमो पोस्ट • संपादकीय टीम</div></div></article>
+        <article class="story" id="up" data-search="उत्तर प्रदेश सरकारी योजना"><div class="thumb">🏛️</div><div><span class="kicker">उत्तर प्रदेश</span><h3>सरकारी योजनाओं की जानकारी एक जगह</h3><p>योजना की पात्रता, अंतिम तिथि और आवेदन लिंक आधिकारिक स्रोत से जाँचकर जोड़ें।</p><div class="meta">डेमो पोस्ट • जनहित</div></div></article>
+        <article class="story" id="jobs" data-search="रोजगार नौकरी भर्ती परीक्षा"><div class="thumb">🎓</div><div><span class="kicker">रोजगार</span><h3>नौकरी और परीक्षा से जुड़े अपडेट</h3><p>भर्ती की सूचना प्रकाशित करते समय विभाग का आधिकारिक नोटिस लिंक दें।</p><div class="meta">डेमो पोस्ट • रोजगार</div></div></article>
+        <article class="story" id="schemes" data-search="सरकारी योजना आवेदन जनहित"><div class="thumb">📋</div><div><span class="kicker">सरकारी योजनाएँ</span><h3>जनहित योजनाओं के आवेदन और जरूरी दस्तावेज</h3><p>यहाँ योजना का नाम, पात्रता, जरूरी कागजात और आधिकारिक वेबसाइट जोड़ें।</p><div class="meta">डेमो पोस्ट • सूचना</div></div></article>
+      </div>
+    </section>
+    <aside>
+      <div class="sidebox"><h3>खबरों की श्रेणी</h3><div class="quicklinks"><a href="#sitapur">सीतापुर समाचार</a><a href="#up">उत्तर प्रदेश</a><a href="#jobs">रोजगार समाचार</a><a href="#schemes">सरकारी योजनाएँ</a><a href="#epaper">आज का ई-पेपर</a></div></div>
+      <div class="sidebox"><h3>हमसे जुड़ें</h3><p style="font-size:13px;color:#667085">अपनी खबर, सुझाव या शिकायत भेजने के लिए संपर्क करें।</p><a class="btn" href="mailto:siddhartha7789@gmail.com">ईमेल करें</a><p class="meta" style="margin-top:10px">ईमेल पता प्रकाशित करने से पहले सही ईमेल भरें।</p></div>
+    </aside>
+  </div>
+  <section class="epaper" id="epaper">
+    <div class="epaper-head"><div><h2>आज का ई-पेपर</h2><p>अपना PDF चुनें — इस नमूने में PDF इसी ब्राउज़र में दिखाई देगा।</p></div><div class="paper-actions"><label class="btn" for="pdfUpload">PDF अपलोड करें</label><button class="btn secondary" onclick="clearPdf()">हटाएँ</button></div></div>
+    <div class="paperbox"><div style="font-size:34px">📄</div><b>अड्डा उत्तर प्रदेश / सीतापुर ADDA</b><p class="meta">रोजाना अंक • PDF ई-पेपर</p><input id="pdfUpload" type="file" accept="application/pdf"><div class="meta">यह लोकल डेमो है। अपलोड की गई PDF सर्वर पर सेव नहीं होती। लाइव वेबसाइट में सुरक्षित अपलोड व्यवस्था जोड़नी होगी।</div></div>
+    <div class="paperpreview" id="paperPreview"><b id="pdfName"></b><iframe id="pdfFrame" title="ई-पेपर PDF प्रीव्यू"></iframe></div>
+  </section>
+</main>
+<footer id="contact"><div class="wrap"><div class="footgrid">
+  <div><h3>सीतापुर ADDA</h3><p><b>खबर से आगे खबरदार</b></p><p>सीतापुर और उत्तर प्रदेश की खबरों, जनहित सूचनाओं और रोजगार अपडेट का डिजिटल मंच।</p></div>
+  <div><h3>महत्वपूर्ण लिंक</h3><p><a href="#home">होम</a></p><p><a href="#epaper">ई-पेपर</a></p><p><a href="#contact">संपर्क करें</a></p></div>
+  <div><h3>कानूनी जानकारी</h3><p>हमारे बारे में</p><p>गोपनीयता नीति</p><p>अस्वीकरण</p><p>शिकायत निवारण</p></div>
+</div><div class="copyright">© <span id="year"></span> सीतापुर ADDA • यह प्रारंभिक HTML नमूना है, अभी लाइव न्यूज़ सेवा नहीं।</div></div></footer>
+<script>
+document.getElementById('today').textContent=new Intl.DateTimeFormat('hi-IN',{dateStyle:'full'}).format(new Date());
+document.getElementById('year').textContent=new Date().getFullYear();
+function filterStories(){const q=document.getElementById('searchInput').value.trim().toLowerCase();document.querySelectorAll('#newsList .story').forEach(el=>{el.classList.toggle('hidden',q&&!((el.dataset.search||'')+' '+el.innerText).toLowerCase().includes(q));});}
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')filterStories();});
+let currentUrl=null;
+document.getElementById('pdfUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.type!=='application/pdf'){alert('कृपया PDF फाइल चुनें।');return;}if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(f);document.getElementById('pdfName').textContent=f.name;document.getElementById('pdfFrame').src=currentUrl;document.getElementById('paperPreview').style.display='block';});
+function clearPdf(){if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;document.getElementById('pdfUpload').value='';document.getElementById('pdfFrame').src='';document.getElementById('paperPreview').style.display='none';}
+</script>
+
+<section class="contact-whatsapp" style="padding:18px;text-align:center"><h2>WhatsApp संपर्क</h2><p><a href="https://wa.me/919918488373" target="_blank" rel="noopener">WhatsApp: 9918488373</a></p></section>
+</body></html>
