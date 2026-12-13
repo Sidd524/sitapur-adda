@@ -1,66 +1,19 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#941b27">
-<title>एडमिन पैनल | सीतापुर ADDA</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#222;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Mangal,sans-serif;line-height:1.5}.wrap{max-width:760px;margin:28px auto;padding:0 14px}.head{background:#941b27;color:white;padding:20px;border-radius:12px 12px 0 0}.head h1{margin:0;font-size:25px}.head p{margin:4px 0 0}.panel{background:white;padding:20px;border-radius:0 0 12px 12px;box-shadow:0 4px 20px #0000000d}.field{margin:0 0 14px}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #ccd0d5;border-radius:7px;font:inherit;background:white}.field textarea{min-height:100px;resize:vertical}.btn{border:0;background:#941b27;color:white;padding:11px 18px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.6}.secondary{background:#eee;color:#222;text-decoration:none;display:inline-block;margin-left:8px}.note{font-size:13px;color:#666}.status{padding:10px;border-radius:7px;margin:12px 0;display:none;white-space:pre-wrap}.ok{display:block;background:#e8f6ec;color:#176b32}.err{display:block;background:#fff0f0;color:#a21d2b}.item{border:1px solid #e3e3e3;border-radius:8px;padding:12px;margin:10px 0}.item h3{margin:0 0 4px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}hr{border:0;border-top:1px solid #eee;margin:22px 0}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="head"><h1>सीतापुर ADDA – एडमिन पैनल</h1><p>खबर से आगे खबरदार</p></div>
-  <div class="panel">
-    <p class="note">यह पैनल आपके अलग API Worker से जुड़ता है। अपना एडमिन पासवर्ड केवल अपने निजी डिवाइस पर दर्ज करें।</p>
-    <div class="field"><label for="password">एडमिन पासवर्ड</label><input id="password" type="password" autocomplete="current-password" placeholder="अपना एडमिन पासवर्ड लिखें"></div>
-    <div class="top"><h2 style="margin:0">नई खबर जोड़ें</h2><a class="btn secondary" href="/">वेबसाइट देखें</a></div>
-    <form id="newsForm">
-      <div class="field"><label for="title">खबर की हेडिंग *</label><input id="title" required maxlength="200" placeholder="खबर का शीर्षक"></div>
-      <div class="field"><label for="category">श्रेणी</label><select id="category"><option>सीतापुर</option><option>उत्तर प्रदेश</option><option>रोजगार</option><option>शिक्षा</option><option>खेल</option><option>सरकारी योजनाएँ</option><option>अन्य</option></select></div>
-      <div class="field"><label for="summary">संक्षिप्त विवरण</label><textarea id="summary" maxlength="600" placeholder="खबर का छोटा विवरण"></textarea></div>
-      <div class="field"><label for="body">पूरी खबर</label><textarea id="body" placeholder="पूरी खबर यहाँ लिखें"></textarea></div>
-      <button class="btn" id="submitBtn" type="submit">खबर प्रकाशित करें</button>
-    </form>
-    <div id="status" class="status" role="status"></div>
-    <hr>
-    <div class="top"><h2 style="margin:0">हाल की प्रकाशित खबरें</h2><button class="btn secondary" type="button" id="refreshBtn">रिफ्रेश</button></div>
-    <div id="newsList"><p class="note">खबरें देखने के लिए एडमिन पासवर्ड भरें और रिफ्रेश दबाएँ।</p></div>
-  </div>
-</div>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>एडमिन पैनल | सीतापुर ADDA</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#222;font-family:system-ui,"Noto Sans Devanagari",Mangal,sans-serif;line-height:1.55}.wrap{max-width:780px;margin:24px auto;padding:0 14px}.head{background:#991f2b;color:white;padding:20px;border-radius:12px 12px 0 0}.head h1{margin:0;font-size:25px}.panel{background:white;padding:20px;border-radius:0 0 12px 12px;box-shadow:0 4px 20px #0000000d}.field{margin:0 0 14px}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #ccd0d5;border-radius:7px;font:inherit}.field textarea{min-height:100px;resize:vertical}.btn{border:0;background:#991f2b;color:white;padding:10px 16px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.6}.secondary{background:#eee;color:#222}.status{padding:10px;border-radius:7px;margin:12px 0;display:none}.ok{display:block;background:#e8f6ec;color:#176b32}.err{display:block;background:#fff0f0;color:#a21d2b}.item{border:1px solid #e3e3e3;border-radius:8px;padding:12px;margin:10px 0}.item h3{margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.note{font-size:13px;color:#666}hr{border:0;border-top:1px solid #eee;margin:22px 0}</style></head>
+<body><div class="wrap"><div class="head"><h1>सीतापुर ADDA – एडमिन पैनल</h1><b>खबर से आगे खबरदार</b></div><div class="panel">
+<p class="note">पासवर्ड निजी रखें। यह पैनल HTTPS के जरिए API से जुड़ता है।</p>
+<div class="field"><label for="password">एडमिन पासवर्ड</label><input id="password" type="password" autocomplete="current-password" placeholder="अपना 8-अक्षर वाला पासवर्ड"></div>
+<div class="top"><h2>नई खबर प्रकाशित करें</h2><a class="btn secondary" href="/">वेबसाइट देखें</a></div>
+<form id="form"><div class="field"><label for="title">खबर की हेडिंग *</label><input id="title" required minlength="4" maxlength="200"></div>
+<div class="field"><label for="category">श्रेणी</label><select id="category"><option>सीतापुर</option><option>उत्तर प्रदेश</option><option>रोजगार</option><option>शिक्षा</option><option>खेल</option><option>सरकारी योजनाएँ</option><option>अन्य</option></select></div>
+<div class="field"><label for="summary">संक्षिप्त विवरण</label><textarea id="summary" maxlength="700"></textarea></div><div class="field"><label for="body">पूरी खबर</label><textarea id="body" maxlength="20000"></textarea></div><button class="btn" id="publish">खबर प्रकाशित करें</button></form>
+<div id="status" class="status" role="status"></div><hr><div class="top"><h2>प्रकाशित खबरें</h2><button class="btn secondary" id="refresh" type="button">रिफ्रेश</button></div><div id="list"><p class="note">सूची देखने के लिए पासवर्ड भरकर रिफ्रेश करें।</p></div></div></div>
 <script>
-const API='https://sitapur-adda-api.siddhartha7789.workers.dev';
-const $=id=>document.getElementById(id);
-function msg(text,kind){$('status').textContent=text;$('status').className='status '+kind;}
-function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadNews(){
-  const password=$('password').value.trim();
-  if(!password){msg('पहले एडमिन पासवर्ड भरें।','err');return;}
-  try{
-    const res=await fetch(API+'/api/news',{headers:{'X-Admin-Password':password}});
-    if(!res.ok)throw new Error('खबरों की सूची नहीं मिल सकी। API स्थिति: '+res.status);
-    const rows=await res.json();
-    $('newsList').innerHTML=Array.isArray(rows)&&rows.length?rows.map(n=>'<div class="item"><h3>'+esc(n.title)+'</h3><div class="note">'+esc(n.category||'समाचार')+' · '+esc(n.created_at||'')+'</div><p>'+esc(n.summary||'')+'</p></div>').join(''):'<p class="note">अभी कोई खबर उपलब्ध नहीं है।</p>';
-    msg('खबरों की सूची अपडेट हो गई।','ok');
-  }catch(e){msg(e.message||'कनेक्शन में समस्या है।','err');}
-}
-$('refreshBtn').addEventListener('click',loadNews);
-$('newsForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const password=$('password').value.trim();
-  if(!password){msg('पहले एडमिन पासवर्ड भरें।','err');return;}
-  const payload={title:$('title').value.trim(),category:$('category').value,summary:$('summary').value.trim(),body:$('body').value.trim()};
-  $('submitBtn').disabled=true;
-  try{
-    const res=await fetch(API+'/api/admin/news',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Password':password},body:JSON.stringify(payload)});
-    const data=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(data.error||data.message||'खबर सेव नहीं हुई। API स्थिति: '+res.status);
-    msg('खबर API को भेज दी गई। वेबसाइट पर दिखने की पुष्टि के लिए रिफ्रेश करें।','ok');
-    $('newsForm').reset();$('category').value='सीतापुर';await loadNews();
-  }catch(e){msg(e.message||'कनेक्शन में समस्या है।','err');}
-  finally{$('submitBtn').disabled=false;}
-});
-</script>
-</body>
-</html>
+const API='https://sitapur-adda-api.siddhartha7789.workers.dev', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(s,k){$('status').textContent=s;$('status').className='status '+k;}
+async function load(){const p=$('password').value;if(!p){msg('पहले एडमिन पासवर्ड भरें।','err');return;}try{const r=await fetch(API+'/api/news',{headers:{'X-Admin-Password':p}});const rows=await r.json();if(!r.ok)throw Error(rows.error||'सूची नहीं मिली।');$('list').innerHTML=rows.length?rows.map(n=>'<div class="item"><div class="top"><h3>'+esc(n.title)+'</h3><button class="btn secondary" data-del="'+n.id+'">हटाएँ</button></div><div class="note">'+esc(n.category)+' · '+esc(n.created_at)+'</div><p>'+esc(n.summary)+'</p></div>').join(''):'<p class="note">अभी कोई खबर नहीं है।</p>';msg('सूची अपडेट हो गई।','ok');}catch(e){msg(e.message,'err');}}
+$('refresh').onclick=load;
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!confirm('क्या इस खबर को स्थायी रूप से हटाना है?'))return;try{const r=await fetch(API+'/api/admin/news/'+b.dataset.del,{method:'DELETE',headers:{'X-Admin-Password':$('password').value}});const d=await r.json();if(!r.ok)throw Error(d.error||'खबर नहीं हटी।');await load();}catch(e){msg(e.message,'err');}});
+$('form').onsubmit=async e=>{e.preventDefault();if(!$('password').value){msg('पहले पासवर्ड भरें।','err');return;}const b=$('publish');b.disabled=true;try{const r=await fetch(API+'/api/admin/news',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Password':$('password').value},body:JSON.stringify({title:$('title').value,category:$('category').value,summary:$('summary').value,body:$('body').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'खबर प्रकाशित नहीं हुई।');$('form').reset();$('category').value='सीतापुर';msg('खबर प्रकाशित हो गई।','ok');await load();}catch(e){msg(e.message,'err');}finally{b.disabled=false;}};
+</script></body></html>
