@@ -20,7 +20,7 @@
 <div class="tools"><input id="q" placeholder="खबर खोजें..." aria-label="खबर खोजें"><select id="category" aria-label="श्रेणी चुनें"><option value="">सभी श्रेणियाँ</option><option>सीतापुर</option><option>उत्तर प्रदेश</option><option>रोजगार</option><option>शिक्षा</option><option>खेल</option><option>सरकारी योजनाएँ</option><option>अन्य</option></select></div>
 <div id="newsList" class="cards"><div class="empty">खबरें लोड हो रही हैं…</div></div>
 </section><aside><div class="side"><h3>खबरों की श्रेणी</h3><a href="#news" data-cat="सीतापुर">सीतापुर समाचार</a><a href="#news" data-cat="उत्तर प्रदेश">उत्तर प्रदेश</a><a href="#news" data-cat="रोजगार">रोजगार समाचार</a><a href="#news" data-cat="शिक्षा">शिक्षा</a><a href="#news" data-cat="खेल">खेल</a><a href="#news" data-cat="सरकारी योजनाएँ">सरकारी योजनाएँ</a></div><div class="side"><h3>अपनी खबर भेजें</h3><p class="meta">समाचार, सुझाव या जनसमस्या भेजने के लिए WhatsApp पर संपर्क करें। खबर प्रकाशित करने से पहले सत्यापन किया जाएगा।</p><a class="btn" href="https://wa.me/919918488373" target="_blank" rel="noopener">WhatsApp पर भेजें</a></div></aside></div>
-<section class="paper" id="paper"><h2>आज का ई-पेपर</h2><p class="meta">सीतापुर ADDA का नमूना अंक — इसमें वास्तविक समाचार नहीं हैं।</p><a class="btn" href="/news.pdf" target="_blank" rel="noopener">नमूना PDF खोलें</a></section>
+<section class="paper" id="paper"><h2>आज का ई-पेपर</h2><p class="meta">नए अंक एडमिन पैनल से जोड़े जाएँगे।</p><div id="livePapers" class="cards"><p class="meta">ई-पेपर लोड हो रहे हैं…</p></div><p class="meta" style="margin-top:12px">परीक्षण के लिए नमूना PDF (इसमें वास्तविक समाचार नहीं हैं):</p><a class="btn" href="/news.pdf" target="_blank" rel="noopener">नमूना PDF खोलें</a></section>
 <section class="paper" id="jobs"><h2>रोजगार अपडेट</h2><p>भर्ती, प्रवेश पत्र और परिणाम की खबरें ताजा खबरों में प्रकाशित की जाएँगी। आवेदन करने से पहले संबंधित विभाग की आधिकारिक अधिसूचना अवश्य पढ़ें।</p></section>
 <section class="paper" id="schemes"><h2>सरकारी योजनाएँ</h2><p>योजनाओं की पात्रता, दस्तावेज और आवेदन प्रक्रिया की जानकारी आधिकारिक सरकारी पोर्टल से सत्यापित करके साझा की जाएगी।</p></section>
 </main>
@@ -35,4 +35,14 @@ function draw(){const q=$('q').value.trim().toLocaleLowerCase('hi-IN'),cat=$('ca
 $('q').addEventListener('input',draw);$('category').addEventListener('change',draw);document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>{$('category').value=a.dataset.cat;draw();}));
 (async()=>{try{const r=await fetch(API+'/api/news');if(!r.ok)throw Error();allNews=await r.json();if(!Array.isArray(allNews))allNews=[];draw();}catch(e){$('newsList').innerHTML='<div class="empty">समाचार सेवा अभी उपलब्ध नहीं है। कृपया कुछ देर बाद पुनः प्रयास करें।</div>';}})();
 </script>
-</body></html>
+<script>
+(async function(){
+ try {
+  const r=await fetch('https://sitapur-adda-api.siddhartha7789.workers.dev/api/epapers');
+  const rows=await r.json();
+  const el=document.getElementById('livePapers');
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  el.innerHTML=Array.isArray(rows)&&rows.length?rows.map(p=>'<article class="story"><b>'+esc(p.title)+'</b><div class="meta">'+esc(p.edition_date)+'</div><p><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">ई-पेपर पढ़ें</a></p></article>').join(''):'<p class="meta">अभी कोई नया ई-पेपर प्रकाशित नहीं है।</p>';
+ } catch(e) { const el=document.getElementById('livePapers'); if(el)el.textContent='ई-पेपर सूची अभी उपलब्ध नहीं है।'; }
+})();
+</script></body></html>
