@@ -5,15 +5,15 @@
 ## Repository में
 - `index.html`: मोबाइल-फ्रेंडली सार्वजनिक न्यूज़ वेबसाइट
 - `admin.html`: पासवर्ड-सुरक्षित खबर/ई-पेपर मैनेजमेंट
-- `worker.js`: API Worker (D1 database binding `DB`, Secret `ADMIN_PASSWORD`)
-- `schema.sql`: D1 की `news` और `epapers` टेबल
+- `api/worker.js`: API Worker (D1 database binding `DB`, Secret `ADMIN_PASSWORD`)
+- `api/schema.sql`: D1 की `news` और `epapers` टेबल
 - `news.pdf`: केवल नमूना ई-पेपर, वास्तविक समाचार नहीं
 
 ## API Worker का सेटअप
 1. Cloudflare > Workers & Pages > `sitapur-adda-api` खोलें।
-2. Edit code में इस repository के `worker.js` का पूरा कोड डालकर Save and Deploy करें।
+2. Edit code में इस repository के `api/worker.js` का पूरा कोड डालकर Save and Deploy करें।
 3. Settings > Bindings में D1 binding का नाम `DB` और database `sitapur-adda-db` होना चाहिए।
-4. D1 Console में `schema.sql` चलाएँ। यदि `news` और `epapers` टेबल पहले से बनी हैं, पहले उनकी columns जाँचें; उन्हें drop न करें।
+4. D1 Console में `api/schema.sql` चलाएँ। यदि `news` और `epapers` टेबल पहले से बनी हैं, पहले उनकी columns जाँचें; उन्हें drop न करें।
 5. Settings > Variables and Secrets में Secret `ADMIN_PASSWORD` मौजूद रहे। पासवर्ड GitHub में न रखें। दूसरा secret आवश्यक नहीं।
 6. `https://sitapur-adda-api.siddhartha7789.workers.dev/api/health` खोलकर API जाँचें।
 
