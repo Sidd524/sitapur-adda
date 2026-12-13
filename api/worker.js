@@ -1,4 +1,4 @@
-const ORIGIN = "https://sitapuradda.siddhartha7789.workers.dev";
+const ORIGIN = "https://sitapur-adda.siddhartha7789.workers.dev";
 const headers = {"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET,POST,PUT,DELETE,OPTIONS","Access-Control-Allow-Headers":"Content-Type,X-Admin-Password","Access-Control-Max-Age":"86400","Vary":"Origin"};
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...headers,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const error=(message,status=400)=>json({error:message},status);
