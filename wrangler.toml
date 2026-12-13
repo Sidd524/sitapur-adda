@@ -1,0 +1,11 @@
+name = "sitapur-adda-api"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sitapur-adda-db"
+database_id = "REPLACE_WITH_EXISTING_D1_DATABASE_ID"
+
+[vars]
+# ADMIN_PASSWORD is a Cloudflare Secret. Never put it here.
