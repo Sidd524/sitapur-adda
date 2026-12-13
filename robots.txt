@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://sitapuradda.siddhartha7789.workers.dev/sitemap.xml
