@@ -78,4 +78,20 @@ function clearPdf(){if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=nul
 </script>
 
 <section class="contact-whatsapp" style="padding:18px;text-align:center"><h2>WhatsApp संपर्क</h2><p><a href="https://wa.me/919918488373" target="_blank" rel="noopener">WhatsApp: 9918488373</a></p></section>
+
+<script>
+const SITAPUR_API='https://sitapur-adda-api.siddhartha7789.workers.dev';
+function safeNewsText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+(async function loadPublishedNews(){
+  try{
+    const response=await fetch(SITAPUR_API+'/api/news');
+    if(!response.ok)return;
+    const rows=await response.json();
+    if(!Array.isArray(rows)||!rows.length)return;
+    const list=document.getElementById('newsList');
+    list.innerHTML=rows.map(item=>'<article class="story"><div class="thumb">📰</div><div><span class="kicker">'+safeNewsText(item.category||'समाचार')+'</span><h3>'+safeNewsText(item.title)+'</h3><p>'+safeNewsText(item.summary||'')+'</p><div class="meta">सीतापुर ADDA</div>'+(item.body?'<details><summary>पूरी खबर पढ़ें</summary><p>'+safeNewsText(item.body)+'</p></details>':'')+'</div></article>').join('');
+  }catch(error){console.warn('समाचार API उपलब्ध नहीं है',error);}
+})();
+</script>
+
 </body></html>
