@@ -8,7 +8,7 @@ export default {async fetch(req,env){
  const u=new URL(req.url),p=u.pathname,m=req.method;
  if(m==="OPTIONS")return new Response(null,{status:204,headers});
  try{
-  if(p==="/api/health"&&m==="GET")return json({ok:true,message:"Sitapur ADDA API Ready"});
+  if(p==="/api/health"&&m==="GET"){try{await env.DB.prepare("SELECT 1 AS ok").first();return json({ok:true,database:"connected",message:"Sitapur ADDA API Ready"});}catch(e){return json({ok:false,database:"unavailable",message:"API is running but D1 database is not connected."},503);}}
   if(p==="/api/news"&&m==="GET"){const r=await env.DB.prepare("SELECT id,title,category,summary,body,image_url,source_url,created_at FROM news WHERE status='published' ORDER BY created_at DESC LIMIT 100").all();return json(r.results||[]);}
   if(p==="/api/epapers"&&m==="GET"){const r=await env.DB.prepare("SELECT id,title,edition_date,object_key,file_name,created_at FROM epapers ORDER BY edition_date DESC LIMIT 50").all();return json((r.results||[]).map(x=>({...x,url:x.object_key})));}
   if(p.startsWith("/api/admin/")){
