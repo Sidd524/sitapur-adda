@@ -44,6 +44,8 @@ export default {
    const ep=p.match(/^\/api\/admin\/epapers\/(\d+)$/);
    if(ep && method==="DELETE"){await env.DB.prepare("DELETE FROM epapers WHERE id=?").bind(Number(ep[1])).run();return json({ok:true});}
   }
+  if (p === "/admin") { const assetUrl = new URL(request.url); assetUrl.pathname = "/admin.html"; return env.ASSETS.fetch(new Request(assetUrl, request)); }
+  if (env.ASSETS) return env.ASSETS.fetch(request);
   return json({error:"Not found"},404);
  }
 };
