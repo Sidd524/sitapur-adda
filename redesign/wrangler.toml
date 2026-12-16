@@ -1,0 +1,13 @@
+name = "sitapur-adda-new"
+main = "worker.js"
+compatibility_date = "2026-12-16"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sitapur-adda-new-db"
+database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
