@@ -119,4 +119,62 @@
       const title = document.getElementById("title").value.trim();
       const category = document.getElementById("category").value;
       const image_url = document.getElementById("image_url").value.trim();
-      const content = document.getElementById
+      
+      const content = document.getElementById("content").value.trim();
+
+      if (!key) return showStatus("Pehle Admin Password daalein.", true);
+      if (!title || !content) return showStatus("Headline aur Poori Khabar zaroori hai.", true);
+
+      showStatus("Save ho raha hai...");
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + key
+          },
+          body: JSON.stringify({ title, category, image_url, content })
+        });
+        const text = await res.text();
+        let out = {};
+        try { out = JSON.parse(text); } catch {}
+
+        if (res.ok) {
+          showStatus("News successfully jud gayi!");
+          document.getElementById("title").value = "";
+          document.getElementById("image_url").value = "";
+          document.getElementById("content").value = "";
+          loadNews();
+        } else {
+          showStatus("Server Error (" + res.status + "): " + (out.error || text.slice(0, 120)), true);
+        }
+      } catch (err) {
+        showStatus("Error: " + err.message, true);
+      }
+    }
+
+    async function deleteNews(id) {
+      const key = keyInput.value.trim();
+      if (!key) return alert("Pehle upar Admin Password daalein.");
+      if (!confirm("Kya aap is news ko hatana chahte hain?")) return;
+
+      try {
+        const res = await fetch(API + "/" + id, {
+          method: "DELETE",
+          headers: { "Authorization": "Bearer " + key }
+        });
+        const text = await res.text();
+        if (res.ok) {
+          loadNews();
+        } else {
+          alert("Delete Fail (" + res.status + "): " + text.slice(0, 120));
+        }
+      } catch (err) {
+        alert("Delete Error: " + err.message);
+      }
+    }
+
+    loadNews();
+  </script>
+</body>
+</html>
