@@ -176,5 +176,24 @@
 
     loadNews();
   </script>
+  <!-- Sitapur ADDA Admin Visitor Count -->
+<div style="text-align:center; padding:12px; margin:15px auto; font-family:sans-serif; background:#f5f5f5; border:1px solid #ddd; border-radius:8px; max-width:300px;">
+  <span style="font-size:14px; color:#555;">👁️ Total Site Visits:</span>
+  <strong id="admin-visit-count" style="font-size:18px; color:#d32f2f; margin-left:6px;">Loading...</strong>
+</div>
+
+<script>
+  (function() {
+    fetch('https://api.counterapi.dev/v1/sitapur-adda-news/visits/')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('admin-visit-count').innerText = (data && data.count) ? data.count.toLocaleString('en-IN') : '0';
+      })
+      .catch(() => {
+        document.getElementById('admin-visit-count').innerText = 'Error';
+      });
+  })();
+</script>
+
 </body>
 </html>
