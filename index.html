@@ -177,7 +177,11 @@ document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()
   el.innerHTML=Array.isArray(rows)&&rows.length?rows.map(p=>'<article class="story"><b>'+esc(p.title)+'</b><div class="meta">'+esc(p.edition_date)+'</div><p><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">ई-पेपर पढ़ें</a></p></article>').join(''):'<p class="meta">अभी कोई नया ई-पेपर प्रकाशित नहीं है।</p>';
  } catch(e) { const el=document.getElementById('livePapers'); if(el)el.textContent='ई-पेपर सूची अभी उपलब्ध नहीं है।'; }
 })();
-</script>  <<script>
+
+</script>
+<script>
   fetch('https://api.counterapi.dev/v1/sitapur-adda-news/visits/up').catch(() => {});
 </script>
-body></html>
+</body>
+</html>
+
