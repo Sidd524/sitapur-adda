@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitapur Adda Digital Media - Press ID Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #eef1f5; color: #222; padding: 14px; }
+    .topbar {
+      max-width: 920px; margin: 0 auto 14px; background: #0d0d0d; color: #fff;
+      padding: 10px 14px; border-radius: 10px; display: flex; justify-content: space-between;
+      align-items: center; border-bottom: 3px solid #d50000; flex-wrap: wrap; gap: 8px;
+    }
+    .topbar .tb-title { font-size: 14px; font-weight: bold; }
+    .topbar .tb-title span { color: #ffab00; }
+    .tb-btns { display: flex; gap: 8px; }
+    .tb-btn {
+      padding: 6px 12px; border: none; border-radius: 5px; font-size: 12px;
+      font-weight: bold; cursor: pointer; background: #333; color: #fff;
+    }
+    .tb-btn.active { background: #d50000; }
+    .tb-btn.logout { background: #555; }
+
+    .container { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; }
+
+    .form-box, .admin-box {
+      background: #fff; padding: 16px; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12); width: 100%; max-width: 420px;
+      border-top: 5px solid #d50000;
+    }
+    .admin-box { max-width: 920px; display: none; }
+    .form-box h2, .admin-box h2 { color: #d50000; font-size: 17px; text-align: center; margin-bottom: 4px; }
+    .form-box p.sub, .admin-box p.sub { font-size: 11px; color: #555; text-align: center; margin-bottom: 12px; }
+    .input-group { margin-bottom: 9px; }
+    .input-group label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 3px; }
+    .input-group input, .input-group select {
+      width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px;
+    }
+    .btn {
+      width: 100%; padding: 11px; color: #fff; border: none; border-radius: 6px;
+      font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px;
+    }
+    .btn-apply { background: #d50000; }
+    .btn-download { background: #1b5e20; }
+    .btn-whatsapp { background: #25D366; }
+
+    /* Admin Table */
+    .stats-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .stat-card {
+      flex: 1; min-width: 90px; background: #f8f9fa; border: 1px solid #ddd;
+      border-radius: 6px; padding: 8px; text-align: center;
+    }
+    .stat-card strong { display: block; font-size: 18px; color: #d50000; }
+    .stat-card span { font-size: 11px; color: #555; }
+
+    .record-list { display: flex; flex-direction: column; gap: 10px; }
+    .record-item {
+      border: 1px solid #ddd; border-left: 4px solid #ff9800; border-radius: 6px;
+      padding: 10px; background: #fff; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .record-item.approved { border-left-color: #1b5e20; }
+    .rec-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 210px; }
+    .rec-photo { width: 46px; height: 52px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; background: #eee; }
+    .rec-text { font-size: 12px; line-height: 1.4; }
+    .rec-text strong { font-size: 13.5px; color: #000; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: bold; padding: 2px 7px;
+      border-radius: 10px; color: #fff; background: #ff9800; margin-left: 4px;
+    }
+    .badge.ok { background: #1b5e20; }
+    .rec-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sm-btn {
+      padding: 6px 10px; border: none; border-radius: 4px; font-size: 11.5px;
+      font-weight: bold; color: #fff; cursor: pointer;
+    }
+    .sm-approve { background: #1b5e20; }
+    .sm-view { background: #0d47a1; }
+    .sm-del { background: #c62828; }
+
+    /* Modal Login */
+    .login-box {
+      max-width: 340px; margin: 20px auto; background: #fff; padding: 18px;
+      border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      border-top: 5px solid #0d47a1; display: none; text-align: center;
+    }
+    .login-box h3 { color: #0d47a1; margin-bottom: 10px; font-size: 16px; }
+
+    /* ID Card Preview Wrap */
+    #previewWrap { display: none; flex-direction: column; align-items: center; gap: 8px; }
+    #id-card {
+      width: 320px; background: #fff; border: 2px solid #0d0d0d; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .card-header {
+      background: #0d0d0d; color: #fff; text-align: center; padding: 12px 10px 8px;
+      border-bottom: 4px solid #d50000;
+    }
+    .brand-badge {
+      background: #d50000; color: #fff; font-size: 20px; font-weight: 900;
+      padding: 2px 10px; display: inline-block; letter-spacing: 1px; border-radius: 3px;
+    }
+    .sub-brand { color: #ffab00; font-size: 11px; font-weight: bold; letter-spacing: 2px; margin-top: 3px; }
+    .tagline { color: #ddd; font-size: 9.5px; margin-top: 2px; }
+    .press-strip {
+      background: #d50000; color: #fff; text-align: center; font-size: 13px;
+      font-weight: bold; letter-spacing: 3px; padding: 3px 0;
+    }
+    .card-body { text-align: center; padding: 10px 14px 4px; background: #fafafa; }
+    .photo-frame {
+      width: 100px; height: 116px; margin: 0 auto 7px; border: 3px solid #0d0d0d;
+      outline: 2px solid #d50000; border-radius: 4px; overflow: hidden; background: #ddd;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .staff-name { font-size: 19px; font-weight: 900; color: #000; text-transform: uppercase; }
+    .staff-role {
+      display: inline-block; background: #0d0d0d; color: #fff; font-size: 11px;
+      font-weight: bold; padding: 2px 10px; margin-top: 4px;
+      border-left: 4px solid #d50000; border-right: 4px solid #d50000;
+    }
+    .details {
+      text-align: left; margin-top: 9px; font-size: 11px; line-height: 1.55;
+      padding: 6px 10px; background: #fff; border: 1px solid #ddd; border-left: 3px solid #d50000;
+    }
+    .details div { display: flex; }
+    .details strong { width: 70px; color: #333; flex-shrink: 0; }
+    .details span { color: #000; font-weight: bold; }
+
+    .sign-qr-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 16px 14px 4px; background: #fff;
+    }
+    #qrcode { width: 60px; height: 60px; border: 1px solid #111; padding: 2px; background: #fff; }
+    #qrcode img { width: 100%; height: 100%; display: block; }
+
+    .signature-box {
+      position: relative; text-align: center; width: 148px; padding-top: 28px;
+    }
+    .stamp-svg {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-10deg);
+      width: 68px; height: 68px; pointer-events: none; opacity: 0.78; z-index: 1;
+    }
+    .sign-svg {
+      width: 136px; height: 38px; margin: 0 auto -8px; display: block;
+      position: relative; z-index: 2; transform: rotate(-3deg);
+    }
+    .sign-line { border-top: 1px solid #000; width: 136px; margin: 2px auto; position: relative; z-index: 2; }
+    .sign-label { font-size: 8.5px; font-weight: bold; color: #000; text-transform: uppercase; position: relative; z-index: 2; }
+    .sign-title { font-size: 7.2px; color: #555; position: relative; z-index: 2; }
+
+    .barcode-wrap { text-align: center; background: #fff; padding: 3px 10px 4px; }
+    #barcode { width: 100%; max-width: 220px; height: 28px; }
+
+    .disclaimer {
+      background: #fff3e0; border-top: 1px solid #ffcc80; border-bottom: 1px solid #ffcc80;
+      color: #333; font-size: 6.8px; line-height: 1.3; text-align: center; padding: 4px 8px;
+    }
+    .card-bottom {
+      background: #0d0d0d; color: #fff; text-align: center; font-size: 7.5px;
+      padding: 6px 8px; line-height: 1.35; border-top: 3px solid #d50000;
+    }
+    .card-bottom span { color: #ffab00; font-weight: bold; }
+    .card-actions { width: 320px; }
+    .msg-ok {
+      background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 8px;
+      border-radius: 6px; font-size: 12px; text-align: center; margin-top: 10px; display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-title"><span>SITAPUR ADDA</span> DIGITAL MEDIA • ID Portal</div>
+  <div class="tb-btns">
+    <button class="tb-btn active" id="navApply" onclick="showTab('apply')">Apply ID</button>
+    <button class="tb-btn" id="navAdmin" onclick="showTab('admin')">Admin Login</button>
+    <button class="tb-btn logout" id="navLogout" style="display:none;" onclick="logoutAdmin()">Logout</button>
+  </div>
+</div>
+
+<!-- Admin Login Box -->
+<div class="login-box" id="loginBox">
+  <h3>Admin Login</h3>
+  <p style="font-size:11px;color:#666;margin-bottom:10px;">Sirf Admin hi sabhi cards ke records dekh aur Approve kar sakte hain.</p>
+  <div class="input-group">
+    <input type="password" id="adminPinInput" placeholder="Admin PIN daalein (Default: 1234)">
+  </div>
+  <button class="btn btn-apply" style="background:#0d47a1;" onclick="loginAdmin()">Login</button>
+  <p id="loginErr" style="color:#c62828;font-size:11px;margin-top:6px;display:none;">Galat PIN! Dobara koshish karein.</p>
+</div>
+
+<div class="container">
+  <!-- Public Apply Form -->
+  <div class="form-box" id="applyBox">
+    <h2>SITAPUR ADDA DIGITAL MEDIA</h2>
+    <p class="sub">Press / Staff ID Card ke liye Apply karein</p>
+
+    <div class="input-group">
+      <label>Poora Naam (Full Name)</label>
+      <input type="text" id="inName" placeholder="e.g. Rahul Verma">
+    </div>
+    <div class="input-group">
+      <label>Pad / Designation</label>
+      <select id="inRole">
+        <option value="Bureau Chief">Bureau Chief</option>
+        <option value="Senior Reporter">Senior Reporter</option>
+        <option value="Tehsil Reporter" selected>Tehsil Reporter</option>
+        <option value="Block Reporter">Block Reporter</option>
+        <option value="Correspondent">Correspondent</option>
+        <option value="Video Journalist">Video Journalist</option>
+        <option value="Cameraman">Cameraman</option>
+        <option value="Photojournalist">Photojournalist</option>
+        <option value="Sub-Editor">Sub-Editor</option>
+        <option value="News Anchor">News Anchor</option>
+        <option value="Social Media Manager">Social Media Manager</option>
+        <option value="Graphic Designer">Graphic Designer</option>
+        <option value="Marketing Executive">Marketing Executive</option>
+        <option value="Managing Editor">Managing Editor</option>
+        <option value="Chief Editor">Chief Editor</option>
+        <option value="Office Staff">Office Staff</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label>Tehsil / Area / Block</label>
+      <input type="text" id="inArea" placeholder="e.g. Sitapur Sadar">
+    </div>
+    <div class="input-group">
+      <label>Mobile Number (WhatsApp)</label>
+      <input type="tel" id="inPhone" placeholder="e.g. 9876543210">
+    </div>
+    <div class="input-group">
+      <label>Valid Upto</label>
+      <input type="text" id="inValid" value="31 Dec 2027">
+    </div>
+    <div class="input-group">
+      <label>Passport Size Photo</label>
+      <input type="file" id="inPhoto" accept="image/*" onchange="loadApplyPhoto(event)">
+    </div>
+
+    <button class="btn btn-apply" onclick="submitApplication()">Apply for ID Card (Submit)</button>
+    <div class="msg-ok" id="applySuccess"></div>
+  </div>
+
+  <!-- Admin Dashboard (Hidden Until Login) -->
+  <div class="admin-box" id="adminBox">
+    <h2>Admin Dashboard - All ID Records</h2>
+    <p class="sub">Yahan se Pending applications ko Approve karein, phir Card Download ya WhatsApp par bhejein.</p>
+    <div class="stats-row">
+      <div class="stat-card"><strong id="stTotal">0</strong><span>Total Cards</span></div>
+      <div class="stat-card"><strong id="stPending" style="color:#e65100;">0</strong><span>Pending</span></div>
+      <div class="stat-card"><strong id="stApproved" style="color:#1b5e20;">0</strong><span>Approved</span></div>
+    </div>
+    <div class="record-list" id="recordList"></div>
+  </div>
+
+  <!-- Approved ID Card Preview (Shown ONLY to Admin after Approve/View) -->
+  <div id="previewWrap">
+    <div id="id-card">
+      <div class="card-header">
+        <div class="brand-badge">SITAPUR ADDA</div>
+        <div class="sub-brand">DIGITAL MEDIA</div>
+        <div class="tagline">खबर से आगे, खबरदार • 24x7 News Portal</div>
+      </div>
+      <div class="press-strip">PRESS • MEDIA</div>
+      <div class="card-body">
+        <div class="photo-frame">
+          <img id="cardPhoto" src="" alt="Photo">
+        </div>
+        <div class="staff-name" id="cardName">RAHUL VERMA</div>
+        <div class="staff-role" id="cardRole">TEHSIL REPORTER</div>
+        <div class="details">
+          <div><strong>ID No.:</strong> <span id="cardId">SA-2026-001</span></div>
+          <div><strong>Area:</strong> <span id="cardArea">Sitapur Sadar</span></div>
+          <div><strong>Mobile:</strong> <span id="cardPhone">9918488373</span></div>
+          <div><strong>Valid Upto:</strong> <span id="cardValid">31 Dec 2027</span></div>
+        </div>
+      </div>
+      <div class="sign-qr-row">
+        <div id="qrcode">
+          <img id="qrImg" src="" alt="QR" />
+        </div>
+        <div class="signature-box">
+          <svg class="stamp-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="topArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+              <path id="botArc" d="M 102,60 A 42,42 0 1,1 18,60" />
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="rgba(13,71,161,0.03)" stroke="#0d47a1" stroke-width="2.5" />
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#0d47a1" stroke-width="1" />
+            <circle cx="60" cy="60" r="34" fill="none" stroke="#0d47a1" stroke-width="1.2" />
+            <text fill="#0d47a1" font-size="9.5" font-weight="bold" letter-spacing="1.4" font-family="Arial, sans-serif">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">SITAPUR ADDA</textPath>
+            </text>
+            <text fill="#0d47a1" font-size="8.2" font-weight="bold" letter-spacing="1" font-family="Arial, sans-serif">
+              <textPath href="#botArc" startOffset="50%" text-anchor="middle">• DIGITAL MEDIA •</textPath>
+            </text>
+            <text x="60" y="57" text-anchor="middle" fill="#0d47a1" font-size="9" font-weight="bold" font-family="Arial, sans-serif">SITAPUR</text>
+            <text x="60" y="67" text-anchor="middle" fill="#0d47a1" font-size="7" font-weight="bold" font-family="Arial, sans-serif">★ U.P. ★</text>
+          </svg>
+          <svg class="sign-svg" viewBox="0 0 210 58" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26,14 C10,12 8,24 23,26 C35,28 32,39 14,38 C9,38 11,34 17,33
+                     M38,34 C39,34 39,34 39,34
+                     M46,42 C51,24 55,14 57,9 C67,7 70,19 54,23
+                     M68,32 C69,32 69,32 69,32
+                     M89,14 C75,12 73,23 86,25 C96,27 94,37 78,36
+                     C90,34 96,29 99,24 C100,29 102,31 105,27
+                     C108,22 111,22 113,29 C116,23 121,22 123,29
+                     C127,24 134,22 132,34 C129,46 118,48 122,36
+                     C126,26 138,16 144,9 C140,21 138,31 140,27
+                     C144,21 151,21 154,28 C160,24 172,21 186,20
+                     M16,45 C68,39 138,35 194,33"
+                  fill="none" stroke="#08327a" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="sign-line"></div>
+          <div class="sign-label">Siddhartha Pratap Singh</div>
+          <div class="sign-title">Founder & Chief Editor</div>
+        </div>
+      </div>
+      <div class="barcode-wrap">
+        <svg id="barcode"></svg>
+      </div>
+      <div class="disclaimer">
+        <strong>DISCLAIMER:</strong> This card is strictly the property of Sitapur Adda Digital Media for internal news reporting & identification only. Any misuse is solely the holder's responsibility and will lead to immediate cancellation.
+      </div>
+      <div class="card-bottom">
+        <span>HEAD OFFICE:</span> Jhrekhapur, Sitapur, U.P. - 261121<br>
+        <span>Helpline:</span> 9918488373 • <span>Verify:</span> sitapur-adda.siddhartha7789.workers.dev
+      </div>
+    </div>
+
+    <div class="card-actions">
+      <button class="btn btn-download" onclick="downloadCard()">Download ID Card (PNG)</button>
+      <button class="btn btn-whatsapp" onclick="sendOnWhatsApp()">Send on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js" defer></script>
+<script>
+  // Admin PIN yahan se badal sakte hain
+  const ADMIN_PIN = "1234";
+  const STORAGE_KEY = "sitapur_adda_id_records_v1";
+  const DEFAULT_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='116'%3E%3Crect width='100%25' height='100%25' fill='%23dcdcdc'/%3E%3Ctext x='50%25' y='50%25' font-size='12' text-anchor='middle' fill='%23555' dy='.3em'%3EPHOTO%3C/text%3E%3C/svg%3E";
+
+  let isAdmin = false;
+  let tempPhotoData = DEFAULT_PHOTO;
+  let activeRecord = null;
+
+  function getRecords() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+
+  function saveRecords(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function showTab(tab) {
+    document.getElementById("navApply").classList.toggle("active", tab === "apply");
+    document.getElementById("navAdmin").classList.toggle("active", tab === "admin");
+
+    if (tab === "apply") {
+      document.getElementById("applyBox").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("adminBox").style.display = "none";
+      document.getElementById("previewWrap").style.display = "none";
+    } else {
+      document.getElementById("applyBox").style.display = "none";
+      if (isAdmin) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("adminBox").style.display = "block";
+        renderRecords();
+      } else {
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("adminBox").style.display = "none";
+        document.getElementById("previewWrap").style.display = "none";
+      }
+    }
+  }
+
+  function loginAdmin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    if (pin === ADMIN_PIN) {
+      isAdmin = true;
+      document.getElementById("loginErr").style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("navLogout").style.display = "inline-block";
+      showTab("admin");
+    } else {
+      document.getElementById("loginErr").style.display = "block";
+    }
+  }
+
+  function logoutAdmin() {
+    isAdmin = false;
+    activeRecord = null;
+    document.getElementById("navLogout").style.display = "none";
+    document.getElementById("previewWrap").style.display = "none";
+    showTab("apply");
+  }
+
+  function loadApplyPhoto(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) { tempPhotoData = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function submitApplication() {
+    const name = document.getElementById("inName").value.trim();
+    const role = document.getElementById("inRole").value;
+    const area = document.getElementById("inArea").value.trim();
+    const phone = document.getElementById("inPhone").value.trim();
+    const valid = document.getElementById("inValid").value.trim() || "31 Dec 2027";
+
+    if (!name || !area || !phone) {
+      alert("Kripya Poora Naam, Area aur Mobile Number bharein.");
+      return;
+    }
+
+    const list = getRecords();
+    const nextNum = String(list.length + 1).padStart(3, "0");
+    const rec = {
+      id: "SA-2026-" + nextNum,
+      name: name,
+      role: role,
+      area: area,
+      phone: phone,
+      valid: valid,
+      photo: tempPhotoData,
+      status: "pending",
+      createdAt: new Date().toLocaleDateString("en-IN")
+    };
+    list.unshift(rec);
+    saveRecords(list);
+
+    const okEl = document.getElementById("applySuccess");
+    okEl.style.display = "block";
+    okEl.innerHTML = "Application Submit ho gayi! <b>ID: " + rec.id + "</b><br>Admin Approval ke baad aapka ID card jari hoga.";
+
+    document.getElementById("inName").value = "";
+    document.getElementById("inArea").value = "";
+    document.getElementById("inPhone").value = "";
+    document.getElementById("inPhoto").value = "";
+    tempPhotoData = DEFAULT_PHOTO;
+  }
+
+  function renderRecords() {
+    const list = getRecords();
+    const pending = list.filter(r => r.status === "pending").length;
+    const approved = list.filter(r => r.status === "approved").length;
+
+    document.getElementById("stTotal").innerText = list.length;
+    document.getElementById("stPending").innerText = pending;
+    document.getElementById("stApproved").innerText = approved;
+
+    const wrap = document.getElementById("recordList");
+    if (list.length === 0) {
+      wrap.innerHTML = "<p style='text-align:center;color:#666;font-size:13px;padding:16px;'>Abhi koi record nahi hai. Apply tab se naya ID apply karein.</p>";
+      return;
+    }
+
+    wrap.innerHTML = list.map(r => `
+      <div class="record-item ${r.status === 'approved' ? 'approved' : ''}">
+        <div class="rec-info">
+          <img class="rec-photo" src="${r.photo || DEFAULT_PHOTO}" alt="Photo">
+          <div class="rec-text">
+            <strong>${r.name}</strong>
+            <span class="badge ${r.status === 'approved' ? 'ok' : ''}">${r.status === 'approved' ? 'APPROVED' : 'PENDING'}</span><br>
+            <span>${r.id} • ${r.role}</span><br>
+            <span>${r.area} • ${r.phone}</span>
+          </div>
+        </div>
+        <div class="rec-actions">
+          ${r.status === 'pending'
+            ? `<button class="sm-btn sm-approve" onclick="approveRecord('${r.id}')">Approve</button>`
+            : `<button class="sm-btn sm-view" onclick="viewCard('${r.id}')">View / Download</button>`
+          }
+          <button class="sm-btn sm-del" onclick="deleteRecord('${r.id}')">Delete</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function approveRecord(id) {
+    const list = getRecords();
+    const idx = list.findIndex(r => r.id === id);
+    if (idx !== -1) {
+      list[idx].status = "approved";
+      saveRecords(list);
+      renderRecords();
+      viewCard(id);
+    }
+  }
+
+  function deleteRecord(id) {
+    if (!confirm("Kya aap is record ko delete karna chahte hain?")) return;
+    const list = getRecords().filter(r => r.id !== id);
+    saveRecords(list);
+    if (activeRecord && activeRecord.id === id) {
+      activeRecord = null;
+      document.getElementById("previewWrap").style.display = "none";
+    }
+    renderRecords();
+  }
+
+  function viewCard(id) {
+    const rec = getRecords().find(r => r.id === id);
+    if (!rec || rec.status !== "approved") return;
+    activeRecord = rec;
+
+    document.getElementById("cardPhoto").src = rec.photo || DEFAULT_PHOTO;
+    document.getElementById("cardName").innerText = rec.name;
+    document.getElementById("cardRole").innerText = rec.role;
+    document.getElementById("cardId").innerText = rec.id;
+    document.getElementById("cardArea").innerText = rec.area;
+    document.getElementById("cardPhone").innerText = rec.phone;
+    document.getElementById("cardValid").innerText = rec.valid;
+
+    try {
+      const qrData = "https://sitapur-adda.siddhartha7789.workers.dev/id-portal.html?id=" + encodeURIComponent(rec.id) + "&name=" + encodeURIComponent(rec.name);
+      document.getElementById("qrImg").src = "https://quickchart.io/qr?size=120&text=" + encodeURIComponent(qrData);
+    } catch (e) {}
+
+    try {
+      if (typeof JsBarcode !== "undefined") {
+        JsBarcode("#barcode", rec.id, { format: "CODE128", lineColor: "#000", width: 1.8, height: 24, displayValue: false, margin: 0 });
+      }
+    } catch (e) {}
+
+    document.getElementById("previewWrap").style.display = "flex";
+    document.getElementById("previewWrap").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function downloadCard() {
+    if (!activeRecord) return;
+    if (typeof html2canvas === "undefined") {
+      alert("Internet ON rakhein ya Chrome/Firefox mein kholein.");
+      return;
+    }
+    const card = document.getElementById("id-card");
+    html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "SitapurADDA_" + activeRecord.id + ".png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+
+  function sendOnWhatsApp() {
+    if (!activeRecord) return;
+    let phone = (activeRecord.phone || "").replace(/\D/g, "");
+    if (phone.length === 10) phone = "91" + phone;
+
+    const msg = "*SITAPUR ADDA DIGITAL MEDIA*\n_खबर से आगे, खबरदार_\n\nNamaste *" + activeRecord.name + "* ji,\nAapka Press / Staff ID Card *Approve* hokar jari kar diya gaya hai.\n\n*ID No.:* " + activeRecord.id + "\n*Pad:* " + activeRecord.role + "\n*Area:* " + activeRecord.area + "\n*Issued By:* Siddhartha Pratap Singh\n\nVerify: https://sitapur-adda.siddhartha7789.workers.dev/id-portal.html?id=" + encodeURIComponent(activeRecord.id);
+    const waUrl = phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg) : "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(waUrl, "_blank");
+  }
+</script>
+</body>
+</html>
