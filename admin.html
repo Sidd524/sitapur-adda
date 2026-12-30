@@ -184,10 +184,10 @@
 
 <script>
   (function() {
-    fetch('https://api.counterapi.dev/v1/sitapur-adda-news/visits/')
+    fetch('https://api.counterapi.dev/v1/sitapur-adda-news/visits')
       .then(res => res.json())
       .then(data => {
-        document.getElementById('admin-visit-count').innerText = (data && data.count) ? data.count.toLocaleString('en-IN') : '0';
+        document.getElementById('admin-visit-count').innerText = (data && data.count !== undefined) ? data.count : 0;
       })
       .catch(() => {
         document.getElementById('admin-visit-count').innerText = 'Error';
@@ -197,3 +197,8 @@
 
 </body>
 </html>
+
+    
+  
+
+
